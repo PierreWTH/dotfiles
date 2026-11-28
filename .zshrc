@@ -30,3 +30,7 @@ lab() {
 
 alias labstop='vmrun suspend "$KALI_VMX"'
 alias htb-ff='open -na "Zen" --args -P HTB'
+eval "$(fnm env --use-on-cd --shell zsh)"
+
+# npm cache hors du home
+export npm_config_cache="$HOME/Library/Caches/npm"
