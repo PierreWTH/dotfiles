@@ -21,11 +21,12 @@ alias s="ssh"
 
 # Security labs
 
-KALI_VMX="$HOME/VirtualMachine/Kali Linux.vmwarevm/Kali Linux.vmx"
+KALI_VMX="$HOME/VirtualMachine/Kali_ARM.vmwarevm/Kali_ARM.vmx"
 
 lab() {
-  vmrun start "$KALI_VMX" nogui
-  ssh -D 1080 kali@"$(vmrun getGuestIPAddress "$KALI_VMX" -wait)"
+  # vmrun doesn't tell Fusion's helper services where the app is, so they print LocationGetRoot errors
+  VMWARE_LOCATION_ROOT_FULLPATH="/Applications/VMware Fusion.app" vmrun start "$KALI_VMX" nogui
+  ssh -D 1080 pwth@"$(vmrun getGuestIPAddress "$KALI_VMX" -wait)"
 }
 
 alias labstop='vmrun suspend "$KALI_VMX"'
